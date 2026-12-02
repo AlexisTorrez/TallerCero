@@ -1,8 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import portaLapiceras from '../assets/models/porta-lapiceras.jpg';
+import estucheCorazon from '../assets/models/estuche-corazon.jpg';
 import dragoncito from '../assets/models/dragoncito.jpg';
-import macetaGeometrica from '../assets/models/maceta-geometrica.jpg';
-import soporteCelular from '../assets/models/soporte-celular.jpg';
 
 export const BRAND_NAME = 'TallerCero';
 
@@ -28,13 +26,13 @@ export interface PrintedModel {
 
 export const MODELS: PrintedModel[] = [
   {
-    id: 'porta-lapiceras',
-    title: 'Porta lapiceras',
-    width: '8 cm',
-    height: '11 cm',
-    image: portaLapiceras,
-    alt: 'Porta lapiceras geométrico impreso en 3D',
-    whatsappMessage: '¡Hola TallerCero! Quiero pedir el porta lapiceras impreso en 3D.',
+    id: 'estuche-corazon',
+    title: 'Estuche de corazón',
+    width: '7 cm',
+    height: '4 cm',
+    image: estucheCorazon,
+    alt: 'Estuche de corazón impreso en 3D',
+    whatsappMessage: '¡Hola TallerCero! Quiero pedir el estuche de corazón impreso en 3D.',
   },
   {
     id: 'dragoncito',
@@ -45,23 +43,4 @@ export const MODELS: PrintedModel[] = [
     alt: 'Dragoncito impreso en 3D',
     whatsappMessage: '¡Hola TallerCero! Quiero pedir el dragoncito impreso en 3D.',
   },
-  {
-    id: 'maceta-geometrica',
-    title: 'Maceta geométrica',
-    width: '10 cm',
-    height: '9 cm',
-    image: macetaGeometrica,
-    alt: 'Maceta geométrica impresa en 3D',
-    whatsappMessage: '¡Hola TallerCero! Quiero pedir la maceta geométrica impresa en 3D.',
-  },
-  {
-    id: 'soporte-celular',
-    title: 'Soporte para celular',
-    width: '7,5 cm',
-    height: '10 cm',
-    image: soporteCelular,
-    alt: 'Soporte para celular impreso en 3D',
-    whatsappMessage: '¡Hola TallerCero! Quiero pedir el soporte para celular impreso en 3D.',
-  },
 ];
-
