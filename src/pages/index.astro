@@ -1,16 +1,297 @@
 ---
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { BRAND_NAME, MODELS, getWhatsAppUrl } from '../data/site';
+
+const generalOrderUrl = getWhatsAppUrl('¡Hola TallerCero! Quiero hacer un pedido de impresión 3D.');
+const customOrderUrl = getWhatsAppUrl('¡Hola TallerCero! Tengo un archivo/idea para imprimir en 3D.');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <meta
+      name="description"
+      content="TallerCero — Impresiones 3D a pedido. Mirá algunos modelos ya impresos y hacé tu pedido directo por WhatsApp."
+    />
+    <title>{BRAND_NAME} — Impresiones 3D a pedido</title>
+  </head>
+  <body class="bg-[#0b0d10] text-zinc-100 antialiased selection:bg-orange-500 selection:text-white">
+    <!-- Subtle Top Ambient Glow -->
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(249,115,22,0.16),transparent_68%)]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Minimal Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#0b0d10]/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
+        <a href="#inicio" class="flex items-center gap-3 text-xl font-black tracking-tight text-white">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/20"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </span>
+          <span>Taller<span class="text-orange-500">Cero</span></span>
+        </a>
+
+        <a
+          href={generalOrderUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-base font-bold text-white shadow-md transition-transform hover:scale-105 hover:bg-[#1ebe5d] active:scale-95"
+        >
+          <WhatsAppIcon class="h-5 w-5" />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Clean Mobile-First Hero -->
+      <section id="inicio" class="mx-auto max-w-5xl px-5 pt-14 pb-10 text-center sm:pt-20 sm:pb-14">
+        <h1 class="hero-animate text-4xl leading-[1.08] font-black tracking-tight text-white sm:text-6xl">
+          Impresiones
+          <span class="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent"> 3D </span>
+          a pedido
+        </h1>
+
+        <p class="hero-animate-delay mx-auto mt-5 max-w-xl text-lg leading-relaxed text-zinc-300 sm:text-2xl">
+          Elegí un modelo o mandanos tu archivo por WhatsApp y lo imprimimos para vos.
+        </p>
+
+        <div class="hero-animate-delay-2 mt-8 flex flex-col justify-center gap-3.5 sm:flex-row sm:gap-4">
+          <a
+            href={generalOrderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-7 py-4 text-lg font-extrabold text-white shadow-lg shadow-[#25D366]/20 transition-transform hover:scale-[1.03] hover:bg-[#1ebe5d] active:scale-95"
+          >
+            <WhatsAppIcon class="h-6 w-6" />
+            <span>Hacer un pedido</span>
+          </a>
+
+          <a
+            href="#modelos"
+            class="inline-flex items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-900/90 px-7 py-4 text-lg font-bold text-zinc-100 transition-colors hover:border-orange-500 hover:text-white"
+          >
+            <span>Ver modelos</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Visual Gallery: Free 3D-Printed Models -->
+      <section id="modelos" class="mx-auto max-w-5xl px-5 py-10">
+        <div class="reveal mb-9 text-center">
+          <h2 class="text-3xl font-black tracking-tight text-white sm:text-4xl">Modelos ya impresos</h2>
+          <p class="mx-auto mt-2.5 max-w-xl text-lg text-zinc-400">
+            Tocá cualquier foto para verla en grande o pedí uno igual por WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7">
+          {
+            MODELS.map((model, idx) => {
+              const orderHref = getWhatsAppUrl(model.whatsappMessage);
+              return (
+                <article
+                  class="reveal model-card group overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/80 shadow-xl transition-colors hover:border-orange-500/60"
+                  style={`transition-delay: ${idx * 70}ms;`}
+                >
+                  <button
+                    type="button"
+                    class="lightbox-trigger block aspect-square w-full cursor-pointer overflow-hidden bg-zinc-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                    data-title={model.title}
+                    data-dimensions={`Ancho: ${model.width} · Alto: ${model.height}`}
+                    data-order-url={orderHref}
+                    aria-label={`Ver en grande: ${model.title}`}
+                  >
+                    <Image
+                      src={model.image}
+                      alt={model.alt}
+                      widths={[480, 760]}
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      format="webp"
+                      quality={82}
+                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      class="h-full w-full object-cover"
+                    />
+                  </button>
+
+                  <div class="flex items-center justify-between gap-4 p-5 sm:p-6">
+                    <div class="min-w-0">
+                      <h3 class="text-xl font-extrabold text-white sm:text-2xl">{model.title}</h3>
+                      <p class="mt-1.5 flex items-center gap-2 text-base font-medium text-zinc-300">
+                        <span class="text-orange-400" aria-hidden="true">↔</span>
+                        <span>Ancho: <strong class="text-white">{model.width}</strong></span>
+                        <span class="text-zinc-600">·</span>
+                        <span class="text-orange-400" aria-hidden="true">↕</span>
+                        <span>Alto: <strong class="text-white">{model.height}</strong></span>
+                      </p>
+                    </div>
+
+                    <a
+                      href={orderHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#25D366]/15 px-4 py-2.5 text-base font-bold text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white active:scale-95"
+                    >
+                      <WhatsAppIcon class="h-5 w-5" />
+                      <span>Pedir</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <!-- Final Simple WhatsApp CTA -->
+      <section class="mx-auto max-w-4xl px-5 pt-10 pb-28 sm:pt-14">
+        <div
+          class="reveal rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 text-center shadow-2xl sm:p-12"
+        >
+          <h2 class="text-3xl font-black tracking-tight text-white sm:text-4xl">¿Querés imprimir otro modelo?</h2>
+          <p class="mx-auto mt-3 max-w-lg text-lg text-zinc-300 sm:text-xl">
+            Mandanos tu archivo o una foto por WhatsApp y coordinamos tu impresión.
+          </p>
+          <div class="mt-8">
+            <a
+              href={customOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-8 py-5 text-xl font-black text-white shadow-xl shadow-[#25D366]/20 transition-transform hover:scale-[1.03] hover:bg-[#1ebe5d] active:scale-95 sm:w-auto"
+            >
+              <WhatsAppIcon class="h-7 w-7" />
+              <span>Pedir por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-zinc-800/80 py-8 pb-24 text-center text-base text-zinc-400">
+      <p class="font-bold text-zinc-200">{BRAND_NAME} · Impresiones 3D a pedido</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href={generalOrderUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hacer pedido por WhatsApp"
+      class="wa-pulse fixed right-5 bottom-5 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl shadow-[#25D366]/35 transition-transform hover:scale-110 hover:bg-[#1ebe5d] active:scale-95"
+    >
+      <WhatsAppIcon class="h-9 w-9" />
+    </a>
+
+    <!-- Lightbox Modal for Mobile & Desktop -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lbTitle"
+    >
+      <div
+        id="lightboxCard"
+        class="w-full max-w-xl overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 shadow-2xl"
+      >
+        <img id="lbImg" src="" alt="" class="max-h-[65vh] w-full bg-zinc-950 object-contain" />
+        <div class="flex flex-wrap items-center justify-between gap-3 p-5">
+          <div>
+            <h3 id="lbTitle" class="text-xl font-extrabold text-white"></h3>
+            <p id="lbDimensions" class="mt-1 text-base font-medium text-zinc-300"></p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a
+              id="lbOrderBtn"
+              href={generalOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-base font-bold text-white hover:bg-[#1ebe5d]"
+            >
+              <WhatsAppIcon class="h-5 w-5" />
+              <span>Pedir</span>
+            </a>
+            <button
+              id="lbCloseBtn"
+              type="button"
+              class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-base font-bold text-zinc-100 hover:bg-zinc-700"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Scroll reveal animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Lightbox interactions
+      const lightbox = document.getElementById('lightbox');
+      const lightboxCard = document.getElementById('lightboxCard');
+      const lbImg = document.getElementById('lbImg') as HTMLImageElement | null;
+      const lbTitle = document.getElementById('lbTitle');
+      const lbDimensions = document.getElementById('lbDimensions');
+      const lbOrderBtn = document.getElementById('lbOrderBtn') as HTMLAnchorElement | null;
+      const lbCloseBtn = document.getElementById('lbCloseBtn');
+
+      function closeLightbox() {
+        lightbox?.classList.add('hidden');
+        lightbox?.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const img = btn.querySelector('img');
+          const title = btn.getAttribute('data-title') || '';
+          const dimensions = btn.getAttribute('data-dimensions') || '';
+          const orderUrl = btn.getAttribute('data-order-url') || '#';
+          if (lbImg && img) {
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt;
+          }
+          if (lbTitle) lbTitle.textContent = title;
+          if (lbDimensions) lbDimensions.textContent = dimensions;
+          if (lbOrderBtn) lbOrderBtn.href = orderUrl;
+          lightbox?.classList.remove('hidden');
+          lightbox?.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      lbCloseBtn?.addEventListener('click', closeLightbox);
+      lightbox?.addEventListener('click', closeLightbox);
+      lightboxCard?.addEventListener('click', (e) => e.stopPropagation());
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    </script>
+  </body>
 </html>
